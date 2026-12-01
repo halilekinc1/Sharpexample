@@ -177,7 +177,8 @@ namespace TedarikKayit
         {
             dt.Clear();
             conn.Open();
-            SqlDataAdapter adtr = new SqlDataAdapter("select  *from tblurun where alinanurun like '%" + textBox5.Text + "%'", conn);
+            SqlDataAdapter adtr = new SqlDataAdapter("select  *from tblurun where alinanurun like @arama", conn);
+            adtr.SelectCommand.Parameters.AddWithValue("@arama", "%" + textBox5.Text + "%");
             adtr.Fill(dt);
             dataGridView1.DataSource = dt;
             conn.Close();
